@@ -844,16 +844,16 @@ svg { display: block }
 
   // Targets grow at size transitions because a bigger board offers more long paths.
   const LEVELS = [
-    [1540, 27, 20, 13], [2090, 27, 20, 13], [2560, 29, 22, 14], [2380, 26, 20, 13], [3900, 29, 22, 16],
-    [3200, 29, 22, 16], [2260, 29, 22, 16], [2600, 28, 21, 13], [2620, 29, 22, 11], [2760, 30, 23, 17],
-    [2510, 34, 25, 14], [2500, 34, 24, 14], [3840, 34, 26, 15], [2990, 34, 24, 15], [3400, 35, 27, 19],
-    [2920, 35, 25, 14], [3490, 35, 26, 17], [3120, 36, 24, 15], [3070, 35, 25, 15], [3490, 37, 28, 20],
-    [3290, 41, 28, 17], [5050, 45, 32, 21], [4840, 45, 32, 21], [4480, 46, 33, 22], [4560, 47, 35, 24],
-    [3430, 45, 32, 21], [4230, 44, 31, 20], [4220, 44, 31, 20], [4830, 44, 31, 20], [4280, 46, 33, 23],
-    [3240, 41, 28, 17], [5160, 44, 31, 20], [5610, 44, 33, 22], [4710, 45, 32, 21], [4250, 46, 33, 22],
-    [5900, 46, 33, 22], [3550, 45, 32, 21], [5190, 45, 32, 21], [5050, 46, 33, 22], [3320, 47, 34, 23],
-    [3850, 41, 28, 17], [4180, 46, 33, 22], [5660, 45, 33, 22], [5600, 45, 32, 21], [4130, 46, 35, 26],
-    [5200, 45, 34, 23], [4680, 45, 32, 21], [4080, 46, 33, 22], [4170, 45, 32, 21], [4750, 47, 34, 23]
+    [1540, 27, 20, 13], [2090, 27, 20, 13], [3000, 29, 22, 14], [2380, 26, 20, 13], [4380, 29, 22, 16],
+    [3610, 29, 22, 16], [2420, 29, 22, 16], [2600, 28, 21, 13], [2620, 29, 22, 11], [2970, 30, 23, 17],
+    [2630, 34, 25, 14], [2640, 34, 24, 14], [4170, 34, 26, 15], [3170, 34, 24, 15], [3810, 35, 27, 19],
+    [3390, 35, 25, 14], [3800, 35, 26, 17], [3370, 36, 24, 15], [3570, 35, 25, 15], [3490, 37, 28, 20],
+    [3580, 41, 28, 17], [6190, 45, 32, 21], [4840, 45, 32, 21], [5000, 46, 33, 22], [5130, 47, 35, 24],
+    [3960, 45, 32, 21], [5030, 44, 31, 20], [4250, 44, 31, 20], [5770, 44, 31, 20], [4280, 46, 33, 23],
+    [3760, 41, 28, 17], [5560, 44, 31, 20], [6610, 44, 33, 22], [5260, 45, 32, 21], [4100, 46, 33, 22],
+    [6420, 46, 33, 22], [4340, 45, 32, 21], [6060, 45, 32, 21], [5830, 46, 33, 22], [4010, 47, 34, 23],
+    [3850, 41, 28, 17], [5230, 46, 33, 22], [5660, 45, 33, 22], [6140, 45, 32, 21], [4480, 46, 35, 26],
+    [6000, 45, 34, 23], [5230, 45, 32, 21], [4380, 46, 33, 22], [4420, 45, 32, 21], [5340, 47, 34, 23]
   ];
 
   function levelNumber(level) {
@@ -1653,7 +1653,7 @@ svg { display: block }
   'use strict';
 
   const MAX_LEVEL = 50;
-  const RULESET = 21;
+  const RULESET = 22;
   const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const isInteger = value => Number.isSafeInteger(value);
   const clamp = (value, minimum, maximum, fallback) => isInteger(value)
@@ -2231,7 +2231,7 @@ svg { display: block }
   const colors = ['#a6b78f', '#d8bd8e', '#c78870', '#8daabd', '#b2a2b8'];
   const colorNames = ['鼠尾草绿', '燕麦黄', '陶土红', '雾蓝', '灰紫'];
   const testMode = window.YISE_TEST_MODE === true;
-  const storageKey = testMode ? 'yise-progress-test-v10' : 'yise-progress-v14';
+  const storageKey = testMode ? 'yise-progress-test-v11' : 'yise-progress-v15';
   const mechanics = {
     shuffle: { name:'打乱', hint:'整理零碎方块和边缘功能块', shape:'<path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.2 0 4-2.3 5.5-5M14 8c1.2-1.3 2.5-2 4-2h3m-4-4 4 4-4 4"/>' },
     burst: { name:'爆破', hint:'爆破周围方块', shape:'<path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="3"/>' },
@@ -2252,7 +2252,7 @@ svg { display: block }
   let lastToneVoice = null;
   let longEntryPlayed = false, secondEntryPlayed = false;
   function readStorage(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } }
-  const saveKeys = testMode ? [storageKey, 'yise-progress-test-v9', 'yise-progress-test-v8', 'yise-progress-test-v7', 'yise-progress-test-v6', 'yise-progress-test-v5', 'yise-progress-test-v4', 'yise-progress-test-v3', 'yise-progress-test-v2', 'yise-progress-test-v1'] : [storageKey, 'yise-progress-v13', 'yise-progress-v12', 'yise-progress-v11', 'yise-progress-v10', 'yise-progress-v9', 'yise-progress-v8', 'yise-progress-v7', 'yise-progress-v6', 'yise-progress-v5', 'yise-progress-v4', 'yise-progress-v2'];
+  const saveKeys = testMode ? [storageKey, 'yise-progress-test-v10', 'yise-progress-test-v9', 'yise-progress-test-v8', 'yise-progress-test-v7', 'yise-progress-test-v6', 'yise-progress-test-v5', 'yise-progress-test-v4', 'yise-progress-test-v3', 'yise-progress-test-v2', 'yise-progress-test-v1'] : [storageKey, 'yise-progress-v14', 'yise-progress-v13', 'yise-progress-v12', 'yise-progress-v11', 'yise-progress-v10', 'yise-progress-v9', 'yise-progress-v8', 'yise-progress-v7', 'yise-progress-v6', 'yise-progress-v5', 'yise-progress-v4', 'yise-progress-v2'];
   let currentSave;
   for (const key of saveKeys) {
     const candidate = readStorage(key);
